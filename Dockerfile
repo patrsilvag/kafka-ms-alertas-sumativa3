@@ -10,5 +10,8 @@ WORKDIR /app
 # Copiamos solo el JAR generado en la etapa anterior
 COPY --from=build /app/target/*.jar app.jar
 
+# Copiamos la carpeta de wallets
+COPY --from=build /app/wallets /app/wallets
+
 EXPOSE 8082
 ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar app.jar"]
